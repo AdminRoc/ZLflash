@@ -1,0 +1,40 @@
+# Build outputs and release artifacts
+/build/
+/dist/
+/out/
+*.apk
+*.aab
+*.apk.idsig
+
+# User-supplied official runtime resources
+/vendor/stage/
+/vendor/official/
+
+# Signing material and local secrets
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+aseer-local.keystore
+aseer.log
+.env
+.env.*
+
+# IDE / OS noise
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
+__pycache__/
+*.pyc
+
+# Local logs
+*.log
+
+# Keep the tiny compatibility stub SWFs checked in under app/assets/stubs.
+!app/assets/stubs/*.swf

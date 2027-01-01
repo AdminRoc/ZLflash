@@ -1,0 +1,76 @@
+ZLflash 1.0.12 验证日志摘录
+================================
+
+说明：
+1. 以下仅摘录与加载阶段、登录、战斗动画恢复相关的关键日志行。
+2. 不包含账号、密码、会话、令牌或签名口令。
+3. 标注“测试钩子/测试构建”的行来自分析目录的调试构建，不属于交付 APK。
+
+一、测试构建：冻结“服务器名”加载一次，验证登录前自动重试
+------------------------------------------------------------
+
+[2027-01-01 18:32:25] md test config: stallServerName=1
+[2027-01-01 18:32:39] client loader: client phase=dll-xml-loaded
+[2027-01-01 18:32:39] client loader: test hook: server-name load stalled once
+[2027-01-01 18:32:55] client loader: client phase stalled; auto retry 1/2 phase=dll-xml-loaded
+[2027-01-01 18:32:56] client loader: client phase=server-name-loaded
+[2027-01-01 18:32:57] login component ready; manager=true
+[2027-01-01 18:33:33] login event: connect_socket_error
+[2027-01-01 18:33:35] server list ready; auto-entering recommended server
+[2027-01-01 18:33:35] session login accepted; game loading; stage=960x560 rootScale=1
+
+结论：故意卡住 16 秒后，15 秒看门狗触发自动重试；下一阶段成功并出现登录组件。
+之后再次遇到 connect_socket_error 时自动切换线路成功。
+（该测试包随后进入主界面并弹出“本周精彩活动”面板。）
+
+二、正式签名 1.0.12 包：全新安装后登录 + 真实战斗
+------------------------------------------------------------
+
+[2027-01-01 18:48:03] login component ready; manager=true
+[2027-01-01 18:48:19] auth ok; injecting session into official login module
+[2027-01-01 18:48:20] server list ready; auto-entering recommended server
+[2027-01-01 18:48:20] session login accepted; game loading; stage=960x560 rootScale=1
+[2027-01-01 18:48:30] game ready; installing features
+[2027-01-01 18:50:09] fight detected
+[2027-01-01 18:50:16] battle anim fix compat pet=3102 label=attack
+[2027-01-01 18:50:19] battle anim fix compat pet=2922 label=attack
+[2027-01-01 18:50:26] battle anim fix compat pet=2922 label=cp
+
+结论：全新登录无错误；真实战斗中的普通攻击与后续追击标签均被正常补标记，
+战斗推进到游戏原生“战斗失败”结算，未出现 battle anim fallback 或 guard error。
+
+三、测试构建：故意停用命中帧补标记 30 秒，验证强制收尾与后续续接
+----------------------------------------------------------------
+
+[2027-01-01 18:44:34] fight detected
+[2027-01-01 18:44:34] battle test hook: skip hit fix for 30000ms
+[2027-01-01 18:44:52] battle anim fallback movieOver; side=player pet=3102 label=attack reason=hit-missing elapsed=4175
+[2027-01-01 18:44:56] battle anim fallback movieOver; side=enemy pet=2922 label=attack reason=hit-missing elapsed=4215
+[2027-01-01 18:45:06] battle anim fix compat pet=2922 label=attack
+
+结论：玩家和敌方各在约 4.2 秒后被正确识别并强制走原生 movieOver 收尾；
+画面回到选招界面，再次出招后命中帧补标记恢复正常，战斗继续推进。
+
+四、测试构建：手动出招取得原生胜利
+--------------------------------
+
+测试构建在真实战斗中，于选招界面出现后快速点选第二个技能，随后出现游戏原生
+“战斗胜利”结算。对应截图：
+
+screenshots/04_战斗_手动出招后胜利结算.png
+
+该构建与正式包使用相同的看门狗主体逻辑；测试构建额外启用了 noticeMs=0、
+命中修复暂停等调试配置/钩子，这些测试钩子不进入交付 APK。
+
+五、个人信息、称号、试衣间
+--------------------------
+
+正式签名包 1.0.12 的脱敏截图：
+
+screenshots/01_个人信息面板_脱敏.png
+screenshots/02_称号选择面板.png
+screenshots/03_试衣间_功能恢复.png
+
+测试构建中命中的真实按钮事件包括 btnChangeTitle、btnStorage；个人信息面板打开时
+HUD 命中层为关闭状态，关闭个人面板后恢复。截图已裁掉米米号/昵称等账号标识。
+试衣间的昵称和搜索提示仍有少量方块字，属于已知的显示差异，不影响按钮操作。

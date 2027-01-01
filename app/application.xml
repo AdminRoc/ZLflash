@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<application xmlns="http://ns.adobe.com/air/application/51.4">
+    <id>com.aseer.seerflash</id>
+    <versionNumber>1.0.12</versionNumber>
+    <filename>ZLflash</filename>
+    <name>ZLflash</name>
+    <description>ZLflash — 赛尔号大陆服本地 Flash 客户端（作者：纸折纸鸾）</description>
+
+    <icon>
+        <image36x36>icons/icon_36.png</image36x36>
+        <image48x48>icons/icon_48.png</image48x48>
+        <image72x72>icons/icon_72.png</image72x72>
+        <image96x96>icons/icon_96.png</image96x96>
+        <image144x144>icons/icon_144.png</image144x144>
+        <image192x192>icons/icon_192.png</image192x192>
+    </icon>
+
+    <initialWindow>
+        <content>Aseer.swf</content>
+        <visible>true</visible>
+        <fullScreen>true</fullScreen>
+        <autoOrients>true</autoOrients>
+        <aspectRatio>landscape</aspectRatio>
+        <renderMode>direct</renderMode>
+        <depthAndStencil>false</depthAndStencil>
+        <requestedDisplayResolution>standard</requestedDisplayResolution>
+    </initialWindow>
+
+    <supportedProfiles>mobileDevice</supportedProfiles>
+
+    <android>
+        <manifestAdditions><![CDATA[
+            <manifest android:installLocation="auto">
+                <uses-permission android:name="android.permission.INTERNET"/>
+                <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+                <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+                <uses-permission android:name="android.permission.WAKE_LOCK"/>
+                <application android:usesCleartextTraffic="true" android:debuggable="false"/>
+            </manifest>
+        ]]></manifestAdditions>
+    </android>
+
+    <extensions>
+        <extensionID>com.aseer.RestartApp</extensionID>
+    </extensions>
+</application>

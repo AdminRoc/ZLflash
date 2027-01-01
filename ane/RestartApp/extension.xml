@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<extension xmlns="http://ns.adobe.com/air/extension/51.4">
+    <id>com.aseer.RestartApp</id>
+    <versionNumber>1.0.0</versionNumber>
+    <platforms>
+        <platform name="Android-ARM">
+            <applicationDeployment>
+                <nativeLibrary>zlflash-restart.jar</nativeLibrary>
+                <initializer>com.aseer.restart.RestartExtension</initializer>
+                <finalizer>com.aseer.restart.RestartExtension</finalizer>
+            </applicationDeployment>
+        </platform>
+        <platform name="Android-ARM64">
+            <applicationDeployment>
+                <nativeLibrary>zlflash-restart.jar</nativeLibrary>
+                <initializer>com.aseer.restart.RestartExtension</initializer>
+                <finalizer>com.aseer.restart.RestartExtension</finalizer>
+            </applicationDeployment>
+        </platform>
+        <platform name="Android-x86">
+            <applicationDeployment>
+                <nativeLibrary>zlflash-restart.jar</nativeLibrary>
+                <initializer>com.aseer.restart.RestartExtension</initializer>
+                <finalizer>com.aseer.restart.RestartExtension</finalizer>
+            </applicationDeployment>
+        </platform>
+        <platform name="Android-x64">
+            <applicationDeployment>
+                <nativeLibrary>zlflash-restart.jar</nativeLibrary>
+                <initializer>com.aseer.restart.RestartExtension</initializer>
+                <finalizer>com.aseer.restart.RestartExtension</finalizer>
+            </applicationDeployment>
+        </platform>
+    </platforms>
+</extension>

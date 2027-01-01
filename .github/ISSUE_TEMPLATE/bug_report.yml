@@ -1,0 +1,75 @@
+name: 问题反馈 / Bug report
+description: 报告登录、加载、战斗、个人信息、称号、试衣间或活动界面问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **请不要填写米米号、密码、Cookie、Session、Token、邮箱或签名密钥。**
+        如果必须提供日志，请先删除账号标识和所有敏感字段。
+  - type: input
+    id: device
+    attributes:
+      label: 设备与 Android 版本
+      placeholder: "例如：小米 13 / Android 14 / 8GB"
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: ZLflash 版本
+      placeholder: "例如：1.0.12"
+    validations:
+      required: true
+  - type: input
+    id: network
+    attributes:
+      label: 网络环境
+      placeholder: "例如：电信 Wi-Fi / 移动 5G / 是否使用代理"
+  - type: dropdown
+    id: area
+    attributes:
+      label: 问题类型
+      options:
+        - 登录 / 加载卡住
+        - 战斗出招 / 动画卡住
+        - 个人信息 / 称号 / 试衣间
+        - 活动入口 / 引导 / 按钮点击
+        - 字体 / 画面 / 其他界面
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 请写明从启动到问题的每一步，越具体越好。
+      placeholder: "1. 启动并登录\n2. 点击 ...\n3. 选择 ...\n4. 出现 ..."
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际现象
+      placeholder: "例如：停在选招界面超过 30 秒；或个人信息面板文字显示为空白。"
+    validations:
+      required: true
+  - type: textarea
+    id: battle_details
+    attributes:
+      label: 战斗问题补充（仅战斗相关）
+      placeholder: "精灵名称/ID、技能名称/ID、地图或活动名、是否使用倍速/技能透明、是否每次必现。"
+  - type: textarea
+    id: logs
+    attributes:
+      label: 脱敏日志或截图
+      description: 不要上传登录页、个人信息页或包含账号标识的完整截图；可裁剪后上传。
+      placeholder: "可选。只保留与问题相关的行，例如 battle anim fallback、client phase stalled。"
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认
+      options:
+        - label: 我确认内容中不包含账号、密码、Cookie、会话、令牌、邮箱或签名密钥。
+          required: true
