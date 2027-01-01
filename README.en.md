@@ -6,6 +6,18 @@
 
 > This is a non-commercial community project and is not affiliated with or endorsed by Taomei or the Seer game. Game names, artwork, characters, audio, and other game assets belong to their respective rights holders. This software is free; do not pay anyone who claims to sell it.
 
+## 注意事项
+
+> 本软件完全免费，如果是付费说明被骗了。
+>
+> 想要获取后续更新进群QQ：594764539
+>
+> bug反馈联系群主。
+>
+> 作者：纸折纸鸾  ·  ZLflash 1.0.12
+>
+> 点击“我已知晓”后不再重复提示
+
 ## Why open source?
 
 The official web client changes frequently, and one or two maintainers cannot cover every Android device, network, event, and pet animation. The wrapper and compatibility fixes are published so players can inspect failures, provide minimal reproductions, and improve the project together. This repository currently contains only the ZLflash project.
